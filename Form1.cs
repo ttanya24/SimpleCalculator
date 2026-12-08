@@ -42,6 +42,19 @@ public partial class Form1 : Form
 
         AddButton("×", 160, (a, b) => a * b);
         AddButton("÷", 230, (a, b) => b == 0 ? throw new DivideByZeroException() : a / b);
+        // Find the Help.txt file
+        string path = System.IO.Path.Combine(
+            AppContext.BaseDirectory, "Help.txt");
+
+        // Display the help message
+        if (System.IO.File.Exists(path))
+        {
+            MessageBox.Show(System.IO.File.ReadAllText(path));
+        }
+        else
+        {
+            MessageBox.Show("Help.txt is missing.");
+        }
     }
 
     // Create a calculator button
